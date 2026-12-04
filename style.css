@@ -26,6 +26,7 @@
   --alerte: #f5a623;
   --critique: #d03b3b;
   --lavis: rgba(91, 77, 209, 0.08);
+  --h-marque: 55px;
   --rayon-carte: 20px;
   --ombre-carte: 0 1px 2px rgba(30, 27, 58, 0.04), 0 4px 16px rgba(91, 77, 209, 0.06);
 }
@@ -67,8 +68,12 @@ a { color: var(--marque); text-underline-offset: 2px; }
 a:hover { color: var(--marque-fonce); }
 
 /* Barre de marque, tout en haut de chaque page. */
-.marque-barre { background: var(--surface); border-bottom: 3px solid var(--accent); }
+.marque-barre {
+  position: sticky; top: 0; z-index: 30; height: var(--h-marque);
+  background: var(--surface); border-bottom: 3px solid var(--accent);
+}
 .marque-contenu {
+  height: 100%; box-sizing: border-box;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   max-width: 1440px; margin: 0 auto; padding: 10px 24px;
 }
@@ -121,7 +126,7 @@ button[aria-pressed="true"] small.origine { color: inherit; opacity: .8; }
   padding: 0 24px 40px; max-width: 1440px; margin: 0 auto; align-items: start;
 }
 .curseurs {
-  position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto;
+  position: sticky; top: calc(var(--h-marque) + 12px); max-height: calc(100vh - var(--h-marque) - 24px); overflow-y: auto;
   background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon-carte); box-shadow: var(--ombre-carte); padding: 6px 18px 14px;
 }
 .groupe { border-bottom: 1px solid var(--grille); padding: 8px 0; }
@@ -141,9 +146,9 @@ button[aria-pressed="true"] small.origine { color: inherit; opacity: .8; }
 
 /* Bandeau fixe des résultats, affiché quand les tuiles sont hors de l'écran. */
 .bandeau {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  position: fixed; top: var(--h-marque); left: 0; right: 0; z-index: 20;
   background: var(--surface); border-bottom: 1px solid var(--bordure);
-  box-shadow: 0 2px 14px rgba(91, 77, 209, 0.12); border-bottom: 3px solid var(--accent);
+  box-shadow: 0 2px 14px rgba(91, 77, 209, 0.12);
   transform: translateY(-110%); transition: transform .2s ease; visibility: hidden;
 }
 .bandeau.visible { transform: none; visibility: visible; }
@@ -162,7 +167,7 @@ button[aria-pressed="true"] small.origine { color: inherit; opacity: .8; }
   .bandeau { transition: none; }
   .bandeau-case b.flash { animation: none; }
 }
-.avec-bandeau .curseurs { top: 76px; max-height: calc(100vh - 88px); }
+.avec-bandeau .curseurs { top: calc(var(--h-marque) + 76px); max-height: calc(100vh - var(--h-marque) - 88px); }
 @media (max-width: 600px) {
   .bandeau-contenu { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 12px; padding: 6px 16px; }
   .bandeau .verdict { grid-row: span 2; }

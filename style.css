@@ -61,15 +61,27 @@ body {
 h1, h2, h3 { font-family: var(--police-titre); color: var(--encre); }
 h1 {
   font-size: 26px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px;
-  display: flex; align-items: center; gap: 12px;
-}
-h1::before {
-  content: ""; flex: none; width: 34px; height: 34px;
-  background: url(assets/logo-oclair.svg) center / contain no-repeat;
 }
 h2 { font-size: 16px; margin: 0; font-weight: 600; }
 a { color: var(--marque); text-underline-offset: 2px; }
 a:hover { color: var(--marque-fonce); }
+
+/* Barre de marque, tout en haut de chaque page. */
+.marque-barre { background: var(--surface); border-bottom: 3px solid var(--accent); }
+.marque-contenu {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1440px; margin: 0 auto; padding: 10px 24px;
+}
+.marque-logo {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font-family: var(--police-titre); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--encre);
+}
+.marque-logo:hover { color: var(--encre); }
+.marque-logo img { display: block; }
+.marque-site { font-size: 14px; font-weight: 500; text-decoration: none; color: var(--marque); }
+.marque-site:hover { text-decoration: underline; }
+@media (max-width: 1000px) { .marque-contenu { padding: 10px 16px; } }
+body:has(.accueil-entete) .marque-contenu { max-width: 1100px; }
 
 .entete {
   display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between;

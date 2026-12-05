@@ -342,3 +342,21 @@ tr.depart td { color: var(--encre-2); }
 .transpositions li .effet[data-sens="baisse"] { color: var(--bon); }
 .transpositions li .effet[data-sens="hausse"] { color: var(--critique); }
 .transpositions li a { font-size: 13px; }
+
+/* Bandeau de consentement (RGPD) pour la mesure d'audience. */
+#bandeau-rgpd {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 1000;
+  max-width: 720px; margin: 0 auto; padding: 14px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  background: var(--surface); color: var(--encre); border: 1px solid var(--grille); border-top: 3px solid var(--accent);
+  border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+}
+#bandeau-rgpd p { margin: 0; flex: 1 1 320px; font-size: 14px; }
+#bandeau-rgpd > div { display: flex; gap: 8px; }
+#bandeau-rgpd button.principal { background: var(--accent); color: #14122b; border-color: var(--accent); font-weight: 600; }
+#gerer-cookies {
+  position: fixed; right: 8px; bottom: 8px; z-index: 900; font: inherit; font-size: 11px;
+  padding: 2px 8px; background: transparent; color: var(--muet); border: 0; text-decoration: underline; cursor: pointer; opacity: .75;
+}
+#gerer-cookies:hover { opacity: 1; }
+@media print { #bandeau-rgpd, #gerer-cookies { display: none; } }

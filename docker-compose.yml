@@ -10,6 +10,7 @@ services:
       - ./index.html:/usr/share/nginx/html/index.html:ro
       - ./accueil.js:/usr/share/nginx/html/accueil.js:ro
       - ./i18n.js:/usr/share/nginx/html/i18n.js:ro
+      - ./consentement.js:/usr/share/nginx/html/consentement.js:ro
       - ./simulateur.js:/usr/share/nginx/html/simulateur.js:ro
       - ./modele.js:/usr/share/nginx/html/modele.js:ro
       - ./textes-communs.js:/usr/share/nginx/html/textes-communs.js:ro
